@@ -34,3 +34,17 @@ model Tournament {
   @@index([status, date])
   @@index([category])
 }
+
+model ChessResult {
+  id             String   @id @default(cuid())
+  title          String
+  tournamentDate DateTime
+  category       String   @default("classical")
+  district       String   @default("Hyderabad")
+  resultsUrl     String
+  description    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tournamentDate])
+}
