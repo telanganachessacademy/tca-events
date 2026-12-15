@@ -135,7 +135,7 @@ export function EventsView() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Telangana Chess Tournaments &amp; Events
+              TCA Events &amp; Tournaments
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-1">
               Upcoming FIDE-rated, State, District, Rapid &amp; Blitz events •{" "}
@@ -151,7 +151,7 @@ export function EventsView() {
             <GraduationCap className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <span>
               We also provide{" "}
-              <strong>Year-Round Online &amp; Offline Chess Training</strong> —{" "}
+              <strong> Online &amp; Offline Chess Training</strong> —{" "}
               <Link href="/courses" className="text-blue-700 font-semibold underline">
                 Courses
               </Link>

@@ -123,7 +123,7 @@ export function Footer() {
               <div className="w-14 h-14 rounded-xl overflow-hidden border border-amber-400/50 shadow-lg flex-shrink-0">
                 <Image
                   src="/logo.jpeg"
-                  alt="Telangana Chess Events Logo"
+                  alt="TCA Chess Events Logo"
                   width={56}
                   height={56}
                   className="object-cover w-full h-full"
@@ -131,10 +131,10 @@ export function Footer() {
               </div>
               <div>
                 <h3 className="font-bold text-xl text-white">
-                  Telangana Chess Events
+                  TCA Chess Events
                 </h3>
                 <p className="text-amber-300 text-xs font-medium tracking-wide uppercase">
-                  Tournaments &amp; Year-Round Chess Training
+                  Tournaments &amp; Chess Coaching
                 </p>
               </div>
             </div>
@@ -274,7 +274,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-slate-400">
           <p>
-            © {new Date().getFullYear()} Telangana Chess Events &amp; Academy.
+            © {new Date().getFullYear()} TCA Chess Events &amp; Academy.
             All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-amber-300/90 text-xs">
