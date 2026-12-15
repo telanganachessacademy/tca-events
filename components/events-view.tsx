@@ -135,7 +135,7 @@ export function EventsView() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              TCA Chess Events &amp; Tournaments
+              TCA Events &amp; Tournaments
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-1">
               Upcoming FIDE-rated, State, District, Rapid &amp; Blitz events •{" "}
