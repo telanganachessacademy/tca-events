@@ -30,17 +30,17 @@ export function Header() {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-1.5">
               <Phone className="w-3.5 h-3.5 text-amber-400" />
-              <span>+91 9864646481</span>
+              <span>+91 9864646482</span>
             </div>
             <div className="w-px h-3.5 bg-white/25 hidden sm:block" />
             <div className="hidden sm:flex items-center space-x-1.5">
               <Mail className="w-3.5 h-3.5 text-amber-400" />
-              <span>telanganachessacademy.com</span>
+              <span>tcachessevents@gmail.com</span>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-amber-300 font-medium">
             <Trophy className="w-3.5 h-3.5" />
-            <span>Tournaments &amp; Year-Round Chess Training (Online &amp; Offline)</span>
+            <span>Tournaments &amp; Chess Coaching (Online &amp; Offline)</span>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <span className="sm:text-xl text-base font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-amber-700 bg-clip-text text-transparent leading-tight">
-                Telangana Chess Events
+                TCA Chess Events
               </span>
               <span className="text-xs text-gray-500 font-medium">
                 Tournaments &amp; Chess Training
