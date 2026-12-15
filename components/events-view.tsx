@@ -151,7 +151,7 @@ export function EventsView() {
             <GraduationCap className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <span>
               We also provide{" "}
-              <strong>Year-Round Online &amp; Offline Chess Training</strong> —{" "}
+              <strong> Online &amp; Offline Chess Training</strong> —{" "}
               <Link href="/courses" className="text-blue-700 font-semibold underline">
                 Courses
               </Link>
