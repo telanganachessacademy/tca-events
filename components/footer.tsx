@@ -210,7 +210,7 @@ export function Footer() {
                   <Phone className="w-4 h-4 text-amber-300" />
                 </div>
                 <div>
-                  <p className="text-white text-sm font-medium">+91 9864646481</p>
+                  <p className="text-white text-sm font-medium">+91 9864646482</p>
                   <p className="text-slate-400 text-xs">
                     Mon - Sun, 10:00 AM - 8:00 PM
                   </p>
@@ -222,7 +222,7 @@ export function Footer() {
                 </div>
                 <div>
                   <p className="text-white text-sm font-medium">
-                    telanganachessacademy.com
+                    tcachessevents@gmail.com
                   </p>
                   <p className="text-slate-400 text-xs">
                     Tournament &amp; coaching inquiries

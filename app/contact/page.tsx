@@ -143,14 +143,14 @@ export default function ContactPage() {
               {
                 icon: Phone,
                 title: "Call Us Directly",
-                details: ["Office: +91-9864646481", "WhatsApp: +91-9864646481"],
+                details: ["Office: +91-9864646482", "WhatsApp: +91-9864646482"],
                 color: "from-emerald-500 to-green-500",
                 bgColor: "bg-gradient-to-br from-emerald-50 to-green-50",
               },
               {
                 icon: Mail,
                 title: "Send Email",
-                details: ["telanganachessacademy.com"],
+                details: ["tcachessevents@gmail.com"],
                 color: "from-purple-500 to-pink-500",
                 bgColor: "bg-gradient-to-br from-purple-50 to-pink-50",
               },

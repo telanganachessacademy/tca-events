@@ -81,11 +81,23 @@ export default function ResultsPage() {
               Chess-Results.com.
             </p>
           </div>
-          <Link href="/">
-            <Button variant="outline" className="bg-white">
-              ← Back to Events
-            </Button>
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://chess-results.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                Open Chess-Results.com
+                <ExternalLink className="w-4 h-4 ml-1.5" />
+              </Button>
+            </a>
+            <Link href="/">
+              <Button variant="outline" className="bg-white">
+                ← Back to Events
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* Search Bar */}
@@ -127,13 +139,25 @@ export default function ResultsPage() {
                 ? "Tournament Chess-Results.com links added from the Admin Panel will appear here."
                 : "No results match your search query."}
             </p>
-            {results.length === 0 && (
-              <Link href="/admin">
-                <Button className="bg-slate-900 hover:bg-slate-800 text-white">
-                  Post Results in Admin Panel
+            <div className="flex flex-wrap justify-center gap-3">
+              <a
+                href="https://chess-results.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                  Open Chess-Results.com
+                  <ExternalLink className="w-4 h-4 ml-1.5" />
                 </Button>
-              </Link>
-            )}
+              </a>
+              {results.length === 0 && (
+                <Link href="/admin">
+                  <Button className="bg-slate-900 hover:bg-slate-800 text-white">
+                    Post Results in Admin Panel
+                  </Button>
+                </Link>
+              )}
+            </div>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-5">

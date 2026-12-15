@@ -30,12 +30,12 @@ export function Header() {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-1.5">
               <Phone className="w-3.5 h-3.5 text-amber-400" />
-              <span>+91 9864646481</span>
+              <span>+91 9864646482</span>
             </div>
             <div className="w-px h-3.5 bg-white/25 hidden sm:block" />
             <div className="hidden sm:flex items-center space-x-1.5">
               <Mail className="w-3.5 h-3.5 text-amber-400" />
-              <span>telanganachessacademy.com</span>
+              <span>tcachessevents@gmail.com</span>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-amber-300 font-medium">

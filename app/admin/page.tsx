@@ -890,7 +890,7 @@ export default function AdminPage() {
                         <Label htmlFor="contactPhone">Contact Phone</Label>
                         <Input
                           id="contactPhone"
-                          placeholder="+91 9864646481"
+                          placeholder="+91 9864646482"
                           value={form.contactPhone}
                           onChange={(e) =>
                             setForm({ ...form, contactPhone: e.target.value })
