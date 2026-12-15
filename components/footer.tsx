@@ -131,10 +131,10 @@ export function Footer() {
               </div>
               <div>
                 <h3 className="font-bold text-xl text-white">
-                  Telangana Chess Events
+                  TCA Chess Events
                 </h3>
                 <p className="text-amber-300 text-xs font-medium tracking-wide uppercase">
-                  Tournaments &amp; Year-Round Chess Training
+                  Tournaments &amp; Chess Coaching
                 </p>
               </div>
             </div>
