@@ -65,8 +65,31 @@ const STATUSES = [
   { id: "all", label: "All Status" },
   { id: "upcoming", label: "Upcoming" },
   { id: "ongoing", label: "Ongoing" },
-  { id: "completed", label: "Completed" },
+  { id: "closed", label: "Closed" },
 ];
+
+function isTournamentClosed(t: Tournament): boolean {
+  if (t.status === "completed" || t.status === "closed") return true;
+  const endStr = t.endDate || t.date;
+  if (!endStr) return false;
+  const endDay = new Date(endStr);
+  const now = new Date();
+  const endMidnight = new Date(
+    endDay.getUTCFullYear(),
+    endDay.getUTCMonth(),
+    endDay.getUTCDate()
+  );
+  const todayMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+  return endMidnight < todayMidnight;
+}
+
+function getEffectiveStatus(t: Tournament): string {
+  return isTournamentClosed(t) ? "closed" : t.status;
+}
 
 export function EventsView() {
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
@@ -101,11 +124,12 @@ export function EventsView() {
   }, []);
 
   const filteredTournaments = useMemo(() => {
-    return tournaments.filter((t) => {
+    const filtered = tournaments.filter((t) => {
+      const effectiveStatus = getEffectiveStatus(t);
       const matchesCategory =
         selectedCategory === "all" || t.category === selectedCategory;
       const matchesStatus =
-        selectedStatus === "all" || t.status === selectedStatus;
+        selectedStatus === "all" || effectiveStatus === selectedStatus;
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||
@@ -115,12 +139,26 @@ export function EventsView() {
         t.description.toLowerCase().includes(q);
       return matchesCategory && matchesStatus && matchesSearch;
     });
+
+    // Keep active tournaments above closed ones
+    return filtered.sort((a, b) => {
+      const aClosed = isTournamentClosed(a);
+      const bClosed = isTournamentClosed(b);
+      if (aClosed !== bClosed) return aClosed ? 1 : -1;
+
+      if (!aClosed) {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return new Date(a.date).getTime() - new Date(b.date).getTime();
+      }
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
+    });
   }, [tournaments, selectedCategory, selectedStatus, searchQuery]);
 
   const statusBadgeClass = (status: string) => {
     switch (status) {
       case "ongoing":
         return "bg-emerald-500 text-white";
+      case "closed":
       case "completed":
         return "bg-slate-600 text-white";
       default:
@@ -248,27 +286,34 @@ export function EventsView() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTournaments.map((t) => (
+            {filteredTournaments.map((t) => {
+              const effectiveStatus = getEffectiveStatus(t);
+              const closed = effectiveStatus === "closed";
+              return (
               <Card
                 key={t.id}
-                className="group overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+                className={`group overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${
+                  closed ? "opacity-80" : ""
+                }`}
               >
                 <div className="relative h-52 w-full bg-slate-900 overflow-hidden">
                   <Image
                     src={t.imageUrl || "/chess-tournament.png"}
                     alt={t.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className={`object-cover group-hover:scale-105 transition-transform duration-500 ${
+                      closed ? "grayscale-[35%]" : ""
+                    }`}
                   />
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     <Badge className="bg-amber-500 text-slate-950 font-semibold capitalize">
                       {t.category.replace("-", " ")}
                     </Badge>
-                    <Badge className={`capitalize ${statusBadgeClass(t.status)}`}>
-                      {t.status}
+                    <Badge className={`capitalize ${statusBadgeClass(effectiveStatus)}`}>
+                      {effectiveStatus}
                     </Badge>
                   </div>
-                  {t.featured && (
+                  {t.featured && !closed && (
                     <Badge className="absolute top-3 right-3 bg-purple-600 text-white">
                       Featured
                     </Badge>
@@ -338,7 +383,14 @@ export function EventsView() {
                       >
                         View Details
                       </Button>
-                      {t.registrationLink ? (
+                      {closed ? (
+                        <Button
+                          disabled
+                          className="flex-1 bg-slate-200 text-slate-600 cursor-not-allowed"
+                        >
+                          Closed
+                        </Button>
+                      ) : t.registrationLink ? (
                         <a
                           href={t.registrationLink}
                           target="_blank"
@@ -360,7 +412,8 @@ export function EventsView() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -413,9 +466,11 @@ export function EventsView() {
                     {selectedTournament.category.replace("-", " ")}
                   </Badge>
                   <Badge
-                    className={`capitalize ${statusBadgeClass(selectedTournament.status)}`}
+                    className={`capitalize ${statusBadgeClass(
+                      getEffectiveStatus(selectedTournament)
+                    )}`}
                   >
-                    {selectedTournament.status}
+                    {getEffectiveStatus(selectedTournament)}
                   </Badge>
                 </div>
                 <DialogTitle className="text-2xl font-bold">
@@ -510,7 +565,14 @@ export function EventsView() {
               )}
 
               <div className="flex justify-end gap-3 pt-4">
-                {selectedTournament.registrationLink ? (
+                {isTournamentClosed(selectedTournament) ? (
+                  <Button
+                    disabled
+                    className="bg-slate-200 text-slate-600 cursor-not-allowed"
+                  >
+                    Registration Closed
+                  </Button>
+                ) : selectedTournament.registrationLink ? (
                   <a
                     href={selectedTournament.registrationLink}
                     target="_blank"
