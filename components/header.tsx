@@ -16,8 +16,8 @@ export function Header() {
   const pathname = usePathname();
 
   const navItems: NavItem[] = [
-    { name: "Events", href: "/" },
-    { name: "Results", href: "/results" },
+    { name: "TOURNAMENTS", href: "/" },
+    { name: "CHESS RESULTS", href: "/results" },
     { name: "Courses", href: "/courses" },
     { name: "Contact", href: "/contact" },
   ];

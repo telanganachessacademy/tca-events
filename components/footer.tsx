@@ -24,8 +24,8 @@ export function Footer() {
   ];
 
   const quickLinks = [
-    { name: "Events & Tournaments", href: "/" },
-    { name: "Tournament Results", href: "/results" },
+    { name: "TOURNAMENTS", href: "/" },
+    { name: "CHESS RESULTS", href: "/results" },
     { name: "Chess Training Courses", href: "/courses" },
     { name: "Contact", href: "/contact" },
     { name: "Admin Panel", href: "/admin" },

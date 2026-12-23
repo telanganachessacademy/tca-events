@@ -185,13 +185,13 @@ export function EventsView() {
               <Link href="/">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-sm">
                   <Trophy className="w-4 h-4 mr-2" />
-                  Events
+                  TOURNAMENTS
                 </Button>
               </Link>
               <Link href="/results">
                 <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-xl shadow-sm">
                   <Award className="w-4 h-4 mr-2" />
-                  Chess Results
+                  CHESS RESULTS
                 </Button>
               </Link>
             </div>
