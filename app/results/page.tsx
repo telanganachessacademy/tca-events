@@ -82,21 +82,28 @@ export default function ResultsPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <Link href="/">
+              <Button variant="outline" className="bg-white font-semibold rounded-xl">
+                <Trophy className="w-4 h-4 mr-2 text-blue-600" />
+                Events
+              </Button>
+            </Link>
+            <Link href="/results">
+              <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-xl shadow-sm">
+                <Award className="w-4 h-4 mr-2" />
+                Chess Results
+              </Button>
+            </Link>
             <a
               href="https://chess-results.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl">
                 Open Chess-Results.com
                 <ExternalLink className="w-4 h-4 ml-1.5" />
               </Button>
             </a>
-            <Link href="/">
-              <Button variant="outline" className="bg-white">
-                ← Back to Events
-              </Button>
-            </Link>
           </div>
         </div>
 

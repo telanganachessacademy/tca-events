@@ -27,6 +27,7 @@ import {
   Phone,
   Sparkles,
   GraduationCap,
+  Award,
 } from "lucide-react";
 
 export interface Tournament {
@@ -171,19 +172,29 @@ export function EventsView() {
       <div className="max-w-7xl mx-auto px-4 space-y-8">
         {/* Page Title & Quick Info (No Hero Section) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              TCA Events &amp; Tournaments
-            </h1>
-            <p className="text-slate-600 text-sm sm:text-base mt-1">
-              Upcoming FIDE-rated, State, District, Rapid &amp; Blitz events •{" "}
-              <Link
-                href="/results"
-                className="text-blue-600 font-semibold hover:underline"
-              >
-                View Tournament Results →
+          <div className="space-y-3">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                TCA Events &amp; Tournaments
+              </h1>
+              <p className="text-slate-600 text-sm sm:text-base mt-1">
+                Upcoming FIDE-rated, State, District, Rapid &amp; Blitz events
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/">
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-sm">
+                  <Trophy className="w-4 h-4 mr-2" />
+                  Events
+                </Button>
               </Link>
-            </p>
+              <Link href="/results">
+                <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-xl shadow-sm">
+                  <Award className="w-4 h-4 mr-2" />
+                  Chess Results
+                </Button>
+              </Link>
+            </div>
           </div>
           <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 text-xs sm:text-sm text-blue-900">
             <GraduationCap className="w-4 h-4 text-blue-600 flex-shrink-0" />
