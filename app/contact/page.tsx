@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,43 +64,30 @@ export default function ContactPage() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSending(true);
 
-    // 🛑 YOU MUST REPLACE THESE THREE STRINGS WITH YOUR ACTUAL KEYS FROM EMAILJS DASHBOARD
-    const SERVICE_ID = "service_277ip99"; 
-    const TEMPLATE_ID = "template_s9g6lti";
-    const PUBLIC_KEY = "TSfE8gYMWCMjb7G4h";
+    const whatsappMessage = [
+      `New contact form inquiry - TCA Events`,
+      "",
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      `Inquiry Type: ${formData.inquiryType}`,
+      `Subject: ${formData.subject}`,
+      "",
+      "Message:",
+      formData.message,
+    ].join("\n");
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      phone: formData.phone,
-      subject: formData.subject,
-      inquiry_type: formData.inquiryType,
-      message: formData.message,
-    };
+    window.open(
+      `https://wa.me/919864646482?text=${encodeURIComponent(whatsappMessage)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    try {
-      const result = await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        templateParams,
-        PUBLIC_KEY
-      );
-
-      if (result.status === 200) {
-        setIsSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
-      }
-    } catch (error: any) {
-      // This will show the ACTUAL error message from EmailJS server
-      console.error("FULL ERROR:", error);
-      alert(`ERROR: ${error.text || "Check if you replaced the IDs in the code"}`);
-    } finally {
-      setIsSending(false);
-    }
+    setIsSubmitted(true);
+    setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
   };
 
   return (
@@ -198,8 +184,8 @@ export default function ContactPage() {
                     <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
                       <CheckCircle className="w-10 h-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-3 text-green-600">Message Sent Successfully!</h3>
-                    <p className="text-gray-600 text-lg">Thank you for contacting us. We'll get back to you shortly.</p>
+                    <h3 className="text-2xl font-bold mb-3 text-green-600">Opening WhatsApp!</h3>
+                    <p className="text-gray-600 text-lg">Your details are ready in WhatsApp — please press send there to complete your inquiry.</p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
